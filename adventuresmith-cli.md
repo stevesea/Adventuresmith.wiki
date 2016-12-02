@@ -7,9 +7,9 @@
 
 I've run adventuresmith-cli on Windows and Linux (Ubuntu 16.04). Windows powershell/cmd have issues displaying UTF-8 characters in the console, use the `--out FILE` option to write generator output to a file if that matters for what you're testing. 
 
-## Prerequisites: Java 7 or 8
+### Prerequisites: Java 7 or 8
 
-## Download
+### Download
 
 The latest version of the cli will be available here https://github.com/stevesea/Adventuresmith/releases/latest
 

@@ -288,6 +288,13 @@ definitions:
       divine: <strong><small>Divine:</small></strong> {{details.divine}}
 ```
 
+## Recursion
+
+TBD
+
+## Translations
+
+TBD
 
 ## Mustache Partials Reference
 
@@ -327,4 +334,5 @@ docs TBD
 #### `{{>accum: <list-variable> <val>}}`
 #### `{{>remove: <list-variable> <val>}}`
 #### `{{>get: <variable> [<delim>]}}`
+#### `%[[<key>]]%` syntax
 

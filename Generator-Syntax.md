@@ -2,8 +2,7 @@
 
 Most generators in the app are completely driven by data files rather than code (the only exceptions: SWN Worlds and Factions, and Freebooters Characters).
 
-The generator files are YaML syntax, which should be easy for humans to edit and any text editor will work well. Here's a simple example:
-
+The generator files are YaML syntax, which should be easy for humans to edit with most text editors. 
 
 A couple nice YaML references (note: the first two include syntax related to other systems that aren't applicable): 
 * http://docs.ansible.com/ansible/YAMLSyntax.html
@@ -12,9 +11,9 @@ A couple nice YaML references (note: the first two include syntax related to oth
 
 The template language used is Mustache, the implementation is jmustache. You can do strange and wonderful things with templates, and likely break the app. 
 
-There are some non-standard Mustache syntax and behavior, but it felt cleaner and easier to read than the alternatives I explored. Some differences will wait for advanced examples (recursion, state, variables, etc), but one oddity you'll run into right away is how I use Mustache partials for custom functions (e.g. `{{>roll: 3d6+2}}` or `{{>pickN: 3 forms}}`)
+There are some non-standard Mustache syntax and behavior, but it felt cleaner and easier to read than the alternatives I explored. Some differences will wait for more advanced examples (recursion, state, variables, etc), but one oddity you'll run into right away is how I use Mustache partials for custom functions (e.g. `{{>roll: 3d6+2}}` or `{{>pickN: 3 forms}}`)
 
-I learn best by following examples. So the bulk of this document will be example driven.
+I learn best by following examples. So let's dive in!
 
 # Adventuresmith-cli Installation 
 

@@ -172,8 +172,7 @@ optional arguments:
 If I wanted to run each of the Freebooter on the Frontier generators a single time, and output in French:
 
 ```
-C:\Users\24981\Downloads\adventuresmith-cli> .\adventuresmith-cli\bin\adventuresmith-cli core-exercise -i 1 --filter fre
-eboot -l fr_FR
+> .\adventuresmith-cli\bin\adventuresmith-cli core-exercise -i 1 --filter freeboot -l fr_FR
 INFO  fr_FR - Freebooters on the Frontier (freebooters_on_the_frontier)
 INFO     -> Charme
 D�mon du/de la Fl�chette Omniscient
@@ -192,5 +191,5 @@ INFO     -> Personnage
         &nbsp;&nbsp;Masculin
       </em>
       <br>
-.....(
+.....
 ```

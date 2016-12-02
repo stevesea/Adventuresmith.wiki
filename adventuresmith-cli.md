@@ -2,6 +2,50 @@
 
 `adventuresmith-cli` is a commandline application useful for creating and testing Adventuresmith generators. If you're working on a translation, or creating a new generator, you can use adventuresmith-cli rather than setting up an Android development environment.
 
+
+# Installation
+
+I've run adventuresmith-cli on Windows and Linux (Ubuntu 16.04). Windows powershell/cmd have issues displaying UTF-8 characters in the console, use the `--out FILE` option to write generator output to a file if that matters for what you're testing. 
+
+## Prerequisites: Java 7 or 8
+
+## Download
+
+The latest version of the cli will be available here https://github.com/stevesea/Adventuresmith/releases/latest
+
+* download adventuresmith-cli.zip to your desktop
+* Unzip it wherever is convenient for you
+
+Contents of the zip file:
+```
+\---adventuresmith-cli
+    +---bin
+    |       # shell and .bat scripts to run adventuresmith
+    | 
+    |       adventuresmith-cli
+    |       adventuresmith-cli.bat
+    |
+    +---examples
+    |       # sample adventuresmith generators
+    | 
+    |       items.meta.yml
+    |       items.yml
+    |       magic.meta.yml
+    |       magic.yml
+    |       spells.fr.yml
+    |       spells.meta.fr.yml
+    |       spells.meta.yml
+    |       spells.yml
+    |       wizard_names.yml
+    |
+    \---lib
+            # adventuresmith-cli and its dependencies 
+            adventuresmith-cli.jar
+            adventuresmith-core.jar
+            .....
+
+```
+
 # Usage
 
 ```
@@ -40,7 +84,7 @@ optional arguments:
                          written. If none given, will be output to console
 ```
 
-Here is how I'd run one of the examples (FotF spells, bundled in adventuresmith-cli.zip) 
+Here is how I'd run one of the sample files bundled in adventuresmith-cli.zip
 ```
 > .\adventuresmith-cli\bin\adventuresmith-cli run .\adventuresmith-cli\examples\spells.yml -i 5
 INFO  Running generator: adventuresmith-cli\examples\spells.yml
@@ -50,6 +94,7 @@ Brimstone Memory
 Slooleius�s Energy Bond
 Magnificent Oath of Zaltorr
 ```
+
 
 If I want to specify the French (France) locale, I'd run it like:
 ```
@@ -75,6 +120,24 @@ Sang Transmutateur de Rhikang
 Tissu Insoutenable de Cynaris
 ```
 
+or, on Linux:
+```
+⟫ adventuresmith-cli/bin/adventuresmith-cli run adventuresmith-cli/examples/spells.yml -l fr -i 5
+INFO  Running generator: adventuresmith-cli/examples/spells.yml
+Lame de/des/de de l'Vigueur
+Verrou du/de la Pourriture Empoisonné
+Vague de/des/de de l'Puissance
+Bête Dévorant
+Lance de Air de Indula
+⟫ adventuresmith-cli/bin/adventuresmith-cli run adventuresmith-cli/examples/spells.yml -l fr -i 5
+INFO  Running generator: adventuresmith-cli/examples/spells.yml
+Vent Omnipotent de Cynvalva
+Poche Silencieux
+Cupidité Démoniaque de Hernak
+Serment Prismatique
+Vapeur Empêtrant
+
+```
 
 ## `core-list` command
 This command lists the generators included in adventuresmith-core
@@ -130,46 +193,4 @@ INFO     -> Personnage
       </em>
       <br>
 .....(
-```
-
-
-# Installation
-
-## Prerequisites: Java 7 or 8
-
-## Download
-
-The latest version of the cli should be released here https://github.com/stevesea/Adventuresmith/releases/latest
-
-* download adventuresmith-cli.zip to your desktop
-* Unzip it wherever is convenient for you
-
-Contents of the zip file:
-```
-\---adventuresmith-cli
-    +---bin
-    |       # shell and .bat scripts to run adventuresmith
-    | 
-    |       adventuresmith-cli
-    |       adventuresmith-cli.bat
-    |
-    +---examples
-    |       # sample adventuresmith generators
-    | 
-    |       items.meta.yml
-    |       items.yml
-    |       magic.meta.yml
-    |       magic.yml
-    |       spells.fr.yml
-    |       spells.meta.fr.yml
-    |       spells.meta.yml
-    |       spells.yml
-    |       wizard_names.yml
-    |
-    \---lib
-            # adventuresmith-cli and its dependencies 
-            adventuresmith-cli.jar
-            adventuresmith-core.jar
-            .....
-
 ```

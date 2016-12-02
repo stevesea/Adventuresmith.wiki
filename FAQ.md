@@ -11,3 +11,8 @@ Some of the imagery looks pixelated, but the app seems functional.﻿
 
 
 ***
+
+## How do I create my own generators?
+
+Go here https://github.com/stevesea/Adventuresmith/wiki/Generator-Syntax for instructions on installing adventuresmith-cli, and the syntax of the generators
+

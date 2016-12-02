@@ -9,6 +9,8 @@ See the sidebar for links to detailed topics
 
 ## How do I run Adventuresmith without an Android device?
 
+### Running the App
+
 Here are instructions on how to install ARC Welder -- a Chrome browser app through which you can run Android apps within Chrome. http://www.howtogeek.com/214734/how-to-use-googles-arc-welder-to-run-android-apps-in-chrome/
 
 Download the current Adventuresmith .apk here: https://github.com/stevesea/Adventuresmith/releases/latest
@@ -16,6 +18,9 @@ Download the current Adventuresmith .apk here: https://github.com/stevesea/Adven
 Download the Adventuresmith .apk to your desktop, run ARC Welder, point it at the adventuresmith .apk... and viola! 
 
 Some of the imagery looks pixelated, but the app seems functional.﻿
+### CLI
+
+If you just want to run generators from a command shell, you can use adventuresmith-cli https://github.com/stevesea/Adventuresmith/wiki/adventuresmith-cli
 
 ***
 

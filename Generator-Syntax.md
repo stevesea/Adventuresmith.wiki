@@ -1,6 +1,6 @@
 # Overview
 
-Most generators in the app are completely driven by data files rather than code ( the only exceptions: SWN Worlds and Factions, and Freebooters Characters).
+Most generators in the app are completely driven by data files rather than code (the only exceptions: SWN Worlds and Factions, and Freebooters Characters).
 
 The generator files are YaML syntax, which should be easy for humans to edit and any text editor will work well. Here's a simple example:
 
@@ -10,11 +10,11 @@ A couple nice YaML references (note: the first two include syntax related to oth
 * https://github.com/planetjekyll/quickrefs/blob/master/YAML.md
 * http://www.yaml.org/refcard.html
 
-The template language used is Mustache, the implementation used is jmustache. You can do strange and wonderful things with templates, and likely break the app. 
+The template language used is Mustache, the implementation is jmustache. You can do strange and wonderful things with templates, and likely break the app. 
 
-There's some non-standard Mustache syntax and behavior, but it felt cleaner and easier to read than the alternatives I explored. Some differences will wait for advanced examples (recursion, state, variables, etc), but one oddity you'll run into right away is how I use Mustache partials for custom functions (e.g. `{{>roll: 3d6+2}}` or `{{>pickN: 3 forms}}`)
+There are some non-standard Mustache syntax and behavior, but it felt cleaner and easier to read than the alternatives I explored. Some differences will wait for advanced examples (recursion, state, variables, etc), but one oddity you'll run into right away is how I use Mustache partials for custom functions (e.g. `{{>roll: 3d6+2}}` or `{{>pickN: 3 forms}}`)
 
-I learn best by following examples. So the bulk of this document is going to be example driven.
+I learn best by following examples. So the bulk of this document will be example driven.
 
 # Adventuresmith-cli Installation 
 
@@ -80,10 +80,10 @@ What does the above mean?
 * templates is a Rangemap (more on that later) containing one or more templates that'll be evaluated when the generator is run. In this example, we're as likely to select a male name as a female name.
 * tables is a Map of Rangemaps. In this example, we create two tables 'male_name' and 'female_name'. 
 
-When the generator is run, a single item from 'templates' is chosen. All entries in 'tables' are added to the generator context and the template is evaluated. Any keys in the mustache template will be looked up in the context.
+When the generator is run, a single item from 'templates' is chosen. All entries in 'tables' are added to the generator context and the template is evaluated. Any keys in the mustache template will be looked up in the context. Evaluating a key that's a Rangemap results in a single item from the Rangemap being selected.
 
 
-I save that to file 'overly_simple_example.yml'.
+I save the above to a file 'overly_simple_example.yml'.
 
 Here's usage information for the 'run' command of adventuresmith-cli:
 ```
@@ -291,14 +291,40 @@ definitions:
 
 ## Mustache Partials Reference
 
+### `{{>roll: <dicestr>}}` and `{{>rollN: <n> <dicestr> <delim>}}`
 
-# Examples
+This an RPG generator, we need to roll dice.
+
 ```
----
-templates:
-- "{{"
+      {{>roll: 2d6+1}}             results in 2d6+1 roll.
+      {{>roll: 2*(1d4+2d20)}}      it can get silly
+      {{>rollN: 2 2*(1d4+2d20)}}   be silly twice
 ```
-    
 
+### `{{>pick: <dice> <key>}}`
+result is using given dice roll to select 1 item from the given context key
 
-    
+example: `{{>pick: 1d12 weapon}}`
+
+### `{{>pickN: <dice/#/variable> <key> <delim>}}`
+result is picking <dice> # of unique items from key, and separating them with the given delimeter
+```
+     {{>pickN: 2 weapon}}
+              picks 2 weapons, outputs each comma-separated
+
+     {{>pickN: 1d2+2 weapon}}
+              picks 2-4 weapons, outputs each comma-separated
+
+     {{>pickN: 1d2+2 weapon ;&nbsp;}}
+              same as above, but separated with semi-colon
+```
+
+### Advanced
+
+docs TBD
+#### `{{>add: <variable> <val>}}`
+#### `{{>set: <variable> <val>}}`
+#### `{{>accum: <list-variable> <val>}}`
+#### `{{>remove: <list-variable> <val>}}`
+#### `{{>get: <variable> [<delim>]}}`
+

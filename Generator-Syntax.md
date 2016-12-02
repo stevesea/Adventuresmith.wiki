@@ -119,7 +119,7 @@ Roger
 Roger
 ```
 
-# Generator File Schema
+# Generator Syntax 
 ## Rangemaps
 In terms of YaML syntax, Adventuresmith Rangemaps are just lists of Strings, and each string can be prefixed 
 with an IntRange. Overlapping ranges are not permitted and will be flagged as errors.
@@ -166,7 +166,7 @@ the following two rangemaps are equivalent
     - "12, A resource that might be exploited"
 ```
 
-## Required & Optional Elements
+## Generator File Schema
 
 ### `templates` (required)
 
@@ -179,7 +179,115 @@ templates:
 
 ### `tables`
 
-asdfasdf
+`tables` is a Map of Rangemaps. Each key within tables becomes a key within the generator context. To pick a single item from a rangemap, simply use the double-curly-brace Mustache syntax `{{key}}`
+
+```
+tables:
+  male_name:
+  - Bob
+  - Roger
+  female_name:
+  - Sally
+  - Margaret
+```
+
+### `nested_tables`
+
+`nested_tables` is a Map of Map of Rangemaps. It's mostly handy for organization for your tables, and providing a namespace for avoiding naming collisions when importing other generator files. nested_tables rangemaps can be referneced with syntax like `{{key.subkey}}`
+
+Here's the overly-simple-example re-written to use a nested table:
+
+```
+---
+templates:
+- "{{name.male}}"
+- "{{name.female}}"
+
+nested_tables:
+  name:
+    male:
+    - Bob
+    - Roger
+    female:
+    - Sally
+    - Margaret
+```
+
+### `imports`
+
+your generator file can include other generator files by using an 'imports' element. Imports is a list of Strings.
+
+```
+# a list of other input data files that should be loaded into the context.
+# they _must_ be located next to the current file
+imports:
+- names
+```
+
+The context passed to the template processor is the current file, plus any
+tables defined in the imported tables. Tables are applied to the context in
+reverse order of entry in the imports list, and then this file's tables.
+
+Files are _not_ merged. If there are any naming collisions, an error will be thrown. Names must be unique across all entries in these files -- definitions, tables, nested_tables must _not_ include items with the same name.
+
+### `definitions`
+
+Sometimes your generator just needs data, and you don't want to randomly select it. 
+Examples: labels you repeat a lot within the output, shared sub-templates, etc
+
+For those cases, you can use `definitions`. the definitions element is a Map of anything (maps, lists, strings, etc)
+
+```
+
+definitions:
+  detail_config:
+    labels:
+      ability: Ability
+      activity: Activity
+      adjective: Adjective
+      age: Age
+      alignment: Alignment
+      aspect: Aspect
+      condition: Condition
+      disposition: Disposition
+      element: Element
+      feature: Feature
+      magic_type: Magic Type
+      number_appearing: No. Appearing
+      oddity: Oddity
+      orientation: Orientation
+      ruination: Ruination
+      size: Size
+      tag: Tag
+      terrain: Terrain
+      visibility: Visibility
+
+    select_and_label:
+      abilities: <strong><small>{{detail_config.labels.ability}}:</small></strong> {{details.abilities}}
+      activities: <strong><small>{{detail_config.labels.activity}}:</small></strong> {{details.activities}}
+      adjectives: <strong><small>{{detail_config.labels.adjective}}:</small></strong> {{details.adjectives}}
+      ages: <strong><small>{{detail_config.labels.age}}:</small></strong> {{details.ages}}
+      alignments: <strong><small>{{detail_config.labels.alignment}}:</small></strong> {{details.alignments}}
+      aspects: <strong><small>{{detail_config.labels.aspect}}:</small></strong> {{details.aspects}}
+      conditions: <strong><small>{{detail_config.labels.condition}}:</small></strong> {{details.conditions}}
+      dispositions: <strong><small>{{detail_config.labels.disposition}}:</small></strong> {{details.dispositions}}
+      elements: <strong><small>{{detail_config.labels.element}}:</small></strong> {{details.elements}}
+      features: <strong><small>{{detail_config.labels.feature}}:</small></strong> {{details.features}}
+      magic_types: <strong><small>{{detail_config.labels.magic_type}}:</small></strong> {{details.magic_types}}
+      number_appearing: <strong><small>{{detail_config.labels.number_appearing}}:</small></strong> {{details.number_appearing}}
+      oddities: <strong><small>{{detail_config.labels.oddity}}:</small></strong> {{details.oddities}}
+      orientations: <strong><small>{{detail_config.labels.orientation}}:</small></strong> {{details.orientations}}
+      ruinations: <strong><small>{{detail_config.labels.ruination}}:</small></strong> {{details.ruinations}}
+      sizes: <strong><small>{{detail_config.labels.size}}:</small></strong> {{details.sizes}}
+      tags: <strong><small>{{detail_config.labels.tag}}:</small></strong> {{details.tags}}
+      terrains: <strong><small>{{detail_config.labels.terrain}}:</small></strong> {{details.terrains}}
+      visibilities: <strong><small>{{detail_config.labels.visibility}}:</small></strong> {{details.visibilities}}
+
+      undead: <strong><small>Undead:</small></strong> {{details.undead}}
+      planar: <strong><small>Planar:</small></strong> {{details.planar}}
+      divine: <strong><small>Divine:</small></strong> {{details.divine}}
+```
+
 
 ## Mustache Partials Reference
 

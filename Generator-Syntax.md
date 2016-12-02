@@ -17,46 +17,7 @@ I learn best by following examples. So let's dive in!
 
 # Adventuresmith-cli Installation 
 
-If you're working on a translation, or creating a new generator, you can just run a command-line application to test your generator rather than setting up an Android development environment.
-
-## Prerequisites: Java 7 or 8
-
-## Download
-
-The latest version of the cli should be released here https://github.com/stevesea/Adventuresmith/releases/latest
-
-* download adventuresmith-cli.zip to your desktop
-* Unzip it wherever is convenient for you
-
-Contents of the zip file:
-```
-\---adventuresmith-cli
-    +---bin
-    |       # shell and .bat scripts to run adventuresmith
-    | 
-    |       adventuresmith-cli
-    |       adventuresmith-cli.bat
-    |
-    +---examples
-    |       # sample adventuresmith generators
-    | 
-    |       items.meta.yml
-    |       items.yml
-    |       magic.meta.yml
-    |       magic.yml
-    |       spells.fr.yml
-    |       spells.meta.fr.yml
-    |       spells.meta.yml
-    |       spells.yml
-    |       wizard_names.yml
-    |
-    \---lib
-            # adventuresmith-cli and its dependencies 
-            adventuresmith-cli.jar
-            adventuresmith-core.jar
-            .....
-
-```
+To run the generators on your desktop, you can install adventuresmith-cli. Here is its wiki page https://github.com/stevesea/Adventuresmith/wiki/adventuresmith-cli
 
 # Overly Simple Example
 
@@ -81,27 +42,7 @@ What does the above mean?
 
 When the generator is run, a single item from 'templates' is chosen. All entries in 'tables' are added to the generator context and the template is evaluated. Any keys in the mustache template will be looked up in the context. Evaluating a key that's a Rangemap results in a single item from the Rangemap being selected.
 
-
-I save the above to a file 'overly_simple_example.yml'.
-
-Here's usage information for the 'run' command of adventuresmith-cli:
-```
-> .\bin\adventuresmith-cli run -h
-usage: adventuresmith-cli run [-h] [-l L] [-i N] [-o OUT] FILE
-
-positional arguments:
-  FILE                   generator input file
-
-optional arguments:
-  -h, --help             show this help message and exit
-  -l L, --locale L       generator(s) will  be  run  in  the  given  locale
-                         (default: en_US)
-  -i N, --iterations N   number of iterations (default: 1)
-  -o OUT, --out OUT      Output file  to  which  generator  output  will be
-                         written. If none given, will be output to console
-```
-
-I decide to run the generator ten times by adding `-i 10` to the commandline: 
+I save the above to a file 'overly_simple_example.yml'. I run the generator ten times by adding `-i 10` to the adventuresmith-cli commandline: 
 
 ```
 > .\bin\adventuresmith-cli run -i 10 overly_simple_example.yml 

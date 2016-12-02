@@ -17,7 +17,7 @@ I learn best by following examples. So let's dive in!
 
 # Adventuresmith-cli Installation 
 
-To run the generators on your desktop, you can install adventuresmith-cli. Here is its wiki page https://github.com/stevesea/Adventuresmith/wiki/adventuresmith-cli
+To create & run generators on your desktop, install adventuresmith-cli. Here is its wiki page https://github.com/stevesea/Adventuresmith/wiki/adventuresmith-cli
 
 # Overly Simple Example
 

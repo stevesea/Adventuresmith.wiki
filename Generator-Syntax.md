@@ -120,8 +120,67 @@ Roger
 ```
 
 # Generator File Schema
-## Required Elements
-## Optional Elements
+## Rangemaps
+In terms of YaML syntax, Adventuresmith Rangemaps are just lists of Strings, and each string can be prefixed 
+with an IntRange. Overlapping ranges are not permitted and will be flagged as errors.
+Holes in the accumulated set of ranges are also not permitted, and will be flagged as errors
+
+### example 1:
+
+the following two rangemaps are equivalent
+
+```
+    tables:
+       heritage_ex1:
+       - 1..3, human    # ranges should be of form X..Y, where X and Y are integers, and X<=Y
+       - 4, halfling    # ranges can be a single entry. this becomes range X..X
+       - dwarf          # or none.  This becomes X=last line's max+1 ... X..X
+       - 6, elf
+
+       heritage_ex2:
+       - human
+       - human
+       - human
+       - halfling
+       - dwarf
+       - elf
+```
+### example 2 - string spanning multiple lines, 
+
+```
+    reveal:
+    - |
+      1..3,
+      The workings of a ritual or spell
+      <br/>
+      <br/><strong><small>Magical Effect:</small></strong> {{magic}}
+      <br/><strong><small>Limit:</small></strong> {{limit}}
+    - "4, An artifice or technique lost to antiquity"
+    - "5, The workings or secrets of a mysterious object"
+    - "6, The history of a people <small>({{people}})</small>"
+    - "7, The weakness/motive/origins/lair of an established threat"
+    - "8, The hazards/secrets/history/location of a mysterious place"
+    - "9, The true nature of an origin (the one you first rolled, or another)"
+    - "10, The location/powers/history/secrets of a major arcana"
+    - "11, The truth about a person/event/creature of legend"
+    - "12, A resource that might be exploited"
+```
+
+## Required & Optional Elements
+
+### `templates` (required)
+
+Templates is a Rangemap, and is the only required element of a generator .yml file. In the above example, if I wanted female names to happen more frequently, I could do something like:
+```
+templates:
+- "1, {{male_name}}"
+- "2..4, {{female_name}}"
+```
+
+### `tables`
+
+asdfasdf
+
 ## Mustache Partials Reference
 
 

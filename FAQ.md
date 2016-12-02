@@ -8,3 +8,6 @@ Download the current Adventuresmith .apk here: https://github.com/stevesea/Adven
 Download the Adventuresmith .apk to your desktop, run ARC Welder, point it at the adventuresmith .apk... and viola! 
 
 Some of the imagery looks pixelated, but the app seems functional.﻿
+
+
+***

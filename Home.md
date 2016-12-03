@@ -66,6 +66,7 @@ Or, run the standard MR generator and specify Adventuresmith should switch to th
 adventuresmith-cli/bin/adventuresmith-cli run -i 10 -l de ~/git/Adventuresmith/adventuresmith-core/src/main/resources/org/stevesea/adventuresmith/core/maze_rats/magic.yml
 ```
 
+For more information about translations, look [here](https://github.com/stevesea/Adventuresmith/wiki/Generator-Syntax#translations)
 
 ***
 

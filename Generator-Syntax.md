@@ -11,8 +11,6 @@ A couple nice YaML references (note: the first two include syntax related to oth
 
 The template language used is Mustache, the implementation is jmustache. You can do strange and wonderful things with templates, and likely break the app. 
 
-There are some non-standard Mustache syntax and behavior, but it felt cleaner and easier to read than the alternatives I explored. Some differences will wait for more advanced examples (recursion, state, variables, etc), but one oddity you'll run into right away is how I use Mustache partials for custom functions (e.g. `{{>roll: 3d6+2}}` or `{{>pickN: 3 forms}}`)
-
 I learn best by following examples. So let's dive in!
 
 # Adventuresmith-cli Installation 
@@ -133,7 +131,7 @@ tables:
 
 ### `nested_tables`
 
-`nested_tables` is a Map of Map of Rangemaps. It's mostly handy for organization for your tables, and providing a namespace for avoiding naming collisions when importing other generator files. nested_tables rangemaps can be referneced with syntax like `{{key.subkey}}`
+`nested_tables` is a Map of Map of Rangemaps. It's mostly handy for organization of tables, and providing a namespace for avoiding naming collisions when importing other generator files. nested_tables rangemaps can be referenced with syntax like `{{key.subkey}}`
 
 Here's the overly-simple-example re-written to use a nested table:
 
@@ -177,66 +175,62 @@ Examples: labels you repeat a lot within the output, shared sub-templates, etc
 
 For those cases, you can use `definitions`. the definitions element is a Map of anything (maps, lists, strings, etc)
 
+Here's an example from The Perilous Wilds
 ```
-
 definitions:
   detail_config:
     labels:
       ability: Ability
       activity: Activity
       adjective: Adjective
-      age: Age
-      alignment: Alignment
-      aspect: Aspect
-      condition: Condition
-      disposition: Disposition
-      element: Element
-      feature: Feature
-      magic_type: Magic Type
-      number_appearing: No. Appearing
-      oddity: Oddity
-      orientation: Orientation
-      ruination: Ruination
-      size: Size
-      tag: Tag
-      terrain: Terrain
-      visibility: Visibility
 
     select_and_label:
       abilities: <strong><small>{{detail_config.labels.ability}}:</small></strong> {{details.abilities}}
       activities: <strong><small>{{detail_config.labels.activity}}:</small></strong> {{details.activities}}
       adjectives: <strong><small>{{detail_config.labels.adjective}}:</small></strong> {{details.adjectives}}
-      ages: <strong><small>{{detail_config.labels.age}}:</small></strong> {{details.ages}}
-      alignments: <strong><small>{{detail_config.labels.alignment}}:</small></strong> {{details.alignments}}
-      aspects: <strong><small>{{detail_config.labels.aspect}}:</small></strong> {{details.aspects}}
-      conditions: <strong><small>{{detail_config.labels.condition}}:</small></strong> {{details.conditions}}
-      dispositions: <strong><small>{{detail_config.labels.disposition}}:</small></strong> {{details.dispositions}}
-      elements: <strong><small>{{detail_config.labels.element}}:</small></strong> {{details.elements}}
-      features: <strong><small>{{detail_config.labels.feature}}:</small></strong> {{details.features}}
-      magic_types: <strong><small>{{detail_config.labels.magic_type}}:</small></strong> {{details.magic_types}}
-      number_appearing: <strong><small>{{detail_config.labels.number_appearing}}:</small></strong> {{details.number_appearing}}
-      oddities: <strong><small>{{detail_config.labels.oddity}}:</small></strong> {{details.oddities}}
-      orientations: <strong><small>{{detail_config.labels.orientation}}:</small></strong> {{details.orientations}}
-      ruinations: <strong><small>{{detail_config.labels.ruination}}:</small></strong> {{details.ruinations}}
-      sizes: <strong><small>{{detail_config.labels.size}}:</small></strong> {{details.sizes}}
-      tags: <strong><small>{{detail_config.labels.tag}}:</small></strong> {{details.tags}}
-      terrains: <strong><small>{{detail_config.labels.terrain}}:</small></strong> {{details.terrains}}
-      visibilities: <strong><small>{{detail_config.labels.visibility}}:</small></strong> {{details.visibilities}}
 
-      undead: <strong><small>Undead:</small></strong> {{details.undead}}
-      planar: <strong><small>Planar:</small></strong> {{details.planar}}
-      divine: <strong><small>Divine:</small></strong> {{details.divine}}
+nested_tables:
+  details:
+    abilities:
+    - 1, bless/curse
+    - 2, entangle/trap/snare
+    - 3, poison/disease
+    - 4, paralyze/petrify
+    - 5, mimic/camouflage
+    - 6, seduce/hypnotize
+    - 7, dissolve/disintegrate
+    - "8, {{details.magic_types}}"
+    - 9, drain life/magic
+    - "10, immunity: {{details.elements}}"
+    - 11, read/control minds
+    - "12, {{>pickN: 2 details.abilities}}"
 ```
 
-## Recursion
+In templates that include this file, they can use 
+the key `{{detail_config.labels.ability}}`
 
-TBD
+### Recursion
+
+The template is repeatedly processed a fixed number of times, until all {{}} keys are evaluated. 
+
+Other generators include those Perilous Wilds details definitions above, and use them inside a template like:
+
+`{{detail_config.select_and_label.abilities}}`
+
+the first time that's evaluated, that becomes
+`<strong><small>{{detail_config.labels.ability}}:</small></strong> {{details.abilities}}`
+
+the second time that's evaluated, it might become 
+`<strong><small>Ability:</small></strong> mimic/camouflage`
+
 
 ## Translations
 
 TBD
 
-## Mustache Partials Reference
+## Adventuresmith/Mustache Partials Reference
+
+There are some non-standard Mustache syntax and behavior, but it felt cleaner and easier to read than other alternatives I explored. One oddity you'll run into right away is how I use Mustache partials for custom functions (e.g. `{{>roll: 3d6+2}}` or `{{>pickN: 3 forms}}`)
 
 ### `{{>roll: <dicestr>}}` and `{{>rollN: <n> <dicestr> <delim>}}`
 
@@ -245,13 +239,25 @@ This an RPG generator, we need to roll dice.
 ```
       {{>roll: 2d6+1}}             results in 2d6+1 roll.
       {{>roll: 2*(1d4+2d20)}}      it can get silly
-      {{>rollN: 2 2*(1d4+2d20)}}   be silly twice
+      {{>rollN: 2 2*(1d4+2d20)}}   be silly twice, separated by a comma
 ```
 
 ### `{{>pick: <dice> <key>}}`
 result is using given dice roll to select 1 item from the given context key
 
 example: `{{>pick: 1d12 weapon}}`
+
+The perilous wilds generators frequently use this to select a sub-range of a specific table.
+
+from the PW Discovery generator, it uses this syntax to be selective about what sort of creature may have built a dwelling (human or humanoid, and never beast/monster)
+```
+    - |
+      4,
+      <h3>Structure - Dwelling</h3>
+      <strong><small>Built by:</small></strong> {{>pick: 1d4+4 creature.creature_no_tags}}
+      <br/>
+      <br/>{{structure.dwelling}}
+```
 
 ### `{{>pickN: <dice/#/variable> <key> <delim>}}`
 result is picking <dice> # of unique items from key, and separating them with the given delimeter

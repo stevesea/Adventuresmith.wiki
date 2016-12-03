@@ -54,7 +54,10 @@ Duplicating Steed
 ```
 
 If I wanted to start a German translation, I'd start with the spells.yml and create a new file
-cp ~/git/Adventuresmith/adventuresmith-core/src/main/resources/org/stevesea/adventuresmith/core/maze_rats/magic.yml ~/git/Adventuresmith/adventuresmith-core/src/main/resources/org/stevesea/adventuresmith/core/maze_rats/magic.de.yml 
+```
+cp ~/git/Adventuresmith/adventuresmith-core/src/main/resources/org/stevesea/adventuresmith/core/maze_rats/magic.yml \
+  ~/git/Adventuresmith/adventuresmith-core/src/main/resources/org/stevesea/adventuresmith/core/maze_rats/magic.de.yml 
+```
 
 Then start translating by modifying the magic.de.yml file. To test my changes, I could run the new German file directly:
 ```

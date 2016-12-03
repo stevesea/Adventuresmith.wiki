@@ -83,7 +83,9 @@ the following two rangemaps are equivalent
        - dwarf
        - elf
 ```
-### example 2 - string spanning multiple lines, 
+### example 2 - string spanning multiple lines 
+
+YaML makes it easy to create multi-line strings, here's how that looks as a value within a rangemap:
 
 ```
     reveal:
@@ -170,7 +172,8 @@ Files are _not_ merged. If there are any naming collisions, an error will be thr
 
 ### `definitions`
 
-Sometimes your generator just needs data, and you don't want to randomly select it. 
+Sometimes your template just needs data, and you don't want to randomly select it. 
+
 Examples: labels you repeat a lot within the output, shared sub-templates, etc
 
 For those cases, you can use `definitions`. the definitions element is a Map of anything (maps, lists, strings, etc)
@@ -226,7 +229,15 @@ the second time that's evaluated, it might become
 
 ## Translations
 
-TBD
+Similar to a Java ResourceBundle, generator files are looked up based on the requested locale and the current default locale. The closest match to the request will be used.
+
+For example, if fr_FR is the desired locale (French/France) and the default Locale is en_US (English/United States), and adventuresmith is trying to find a file named 'spells.yml', it will will look for files in the following order:
+* spells.fr_FR.yml
+* spells.fr.yml
+* spells.en_US.yml
+* spells.en.yml
+* spells.yml
+
 
 ## Adventuresmith/Mustache Partials Reference
 

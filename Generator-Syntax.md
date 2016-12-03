@@ -2,7 +2,7 @@
 
 Most generators in the app are completely driven by data files rather than code (the only exceptions: SWN Worlds and Factions, and Freebooters Characters).
 
-The generator files are YaML syntax, which should be easy for humans to edit with most text editors. 
+The generator files are YaML syntax, which should be easy for humans to edit with most text editors. Adventuresmith expects to read these files using UTF-8 charset
 
 A couple nice YaML references (note: the first two include syntax related to other systems that aren't applicable): 
 * http://docs.ansible.com/ansible/YAMLSyntax.html

@@ -31,11 +31,12 @@ Go here https://github.com/stevesea/Adventuresmith/wiki/Generator-Syntax for ins
 
 ### Yes, that's great... But how do I get it into the Android app?
 
+_In the future, I plan to make it easier for the app to directly run generator files from your device or other location, but that functionality is weeks/months away._
+
 At the moment, you'll need to submit it to me for inclusion. Open a GitHub ticket or otherwise contact me via GitHub or G+
 
-You _MUST_ provide attribution for where you got the content from. And, I'd prefer if you actually got explicit permission from the creator/publisher. 
+You _MUST_ provide attribution for where you got the content from. And, even for CC/OGL content, I'd greatly prefer it if you actually got explicit permission from the creator/publisher. 
 
-_In the future, I plan to make it easier for the app to directly run generator files from your device or other location, but that functionality is weeks/months away._
 
 ***
 

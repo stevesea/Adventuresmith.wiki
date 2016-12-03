@@ -33,7 +33,39 @@ Go here https://github.com/stevesea/Adventuresmith/wiki/Generator-Syntax for ins
 
 ## How do I create a new translation of an existing generator?
 
-TBD
+Existing generator YaML files are in this part of the directory hierarchy: https://github.com/stevesea/Adventuresmith/tree/master/adventuresmith-core/src/main/resources/org/stevesea/adventuresmith/core
+
+It's probably easiest to checkout the git repo, then use adventuresmith-cli to run those generators. Instructions for installing adventuresmith-cli are in this wiki, and generator syntax is covered here: https://github.com/stevesea/Adventuresmith/wiki/Generator-Syntax
+
+Here, I run a Maze Rats spell generator ten times:
+```
+⟫ adventuresmith-cli/bin/adventuresmith-cli run ~/git/Adventuresmith/adventuresmith-core/src/main/resources/org/stevesea/adventuresmith/core/maze_rats/magic.yml  -i 10
+INFO  Running generator: /home/schristensen/git/Adventuresmith/adventuresmith-core/src/main/resources/org/stevesea/adventuresmith/core/maze_rats/magic.yml
+Transposing Beast Ivory
+Dust of Repeating Assassin
+Revealing Souls
+Gyrating Disk Gold
+Death of Storm
+Portal Bat
+Ghost of Floating Shield
+Silent Aether
+Invisible Souls
+Duplicating Steed
+```
+
+If I wanted to start a German translation, I'd start with the spells.yml and create a new file
+cp ~/git/Adventuresmith/adventuresmith-core/src/main/resources/org/stevesea/adventuresmith/core/maze_rats/magic.yml ~/git/Adventuresmith/adventuresmith-core/src/main/resources/org/stevesea/adventuresmith/core/maze_rats/magic.de.yml 
+
+Then start translating by modifying the magic.de.yml file. To test my changes, I could run the new German file directly:
+```
+adventuresmith-cli/bin/adventuresmith-cli run -i 10 ~/git/Adventuresmith/adventuresmith-core/src/main/resources/org/stevesea/adventuresmith/core/maze_rats/magic.de.yml 
+```
+
+Or, run the standard MR generator and specify Adventuresmith should switch to the German Locale
+```
+adventuresmith-cli/bin/adventuresmith-cli run -i 10 -l de ~/git/Adventuresmith/adventuresmith-core/src/main/resources/org/stevesea/adventuresmith/core/maze_rats/magic.yml
+```
+
 
 ***
 

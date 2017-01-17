@@ -31,7 +31,7 @@ Go here https://github.com/stevesea/Adventuresmith/wiki/Generator-Syntax for ins
 
 ### Yes, that's great... But how do I get it into the Android app?
 
-_In the future, I plan to make it easier for the app to directly run generator files from your device or other location, but that functionality is weeks/months away._
+_In the future, I plan to make it easier for the app to directly run generator files on your device or other location, but that functionality is weeks/months away._
 
 At the moment, you'll need to submit it to me for inclusion. Open a GitHub ticket or otherwise contact me via GitHub or G+
 

@@ -29,11 +29,17 @@ If you just want to run generators from a command shell, you can use adventuresm
 
 Go here https://github.com/stevesea/Adventuresmith/wiki/Generator-Syntax for instructions on installing adventuresmith-cli, and the syntax of the generators
 
+
 ### Ick, I see a really weird error message... what's that mean???
 
 Open a ticket here on Github and I'll be happy to lend a hand. 
 Or, post in the [Adventuresmith G+ Community](https://plus.google.com/communities/101389134352217517231) 
 
+### How should I coordinate work so I'm not creating something someone else is already working on?
+
+No one's jumped in yet... But a good places to start would be
+* Create a ticket here on Github for the new content
+* Discuss it in the [Adventuresmith G+ Community](https://plus.google.com/communities/101389134352217517231) 
 
 ### Yes, that's great... But how do I get it into the Android app?
 
@@ -43,11 +49,6 @@ At the moment, you'll need to submit it to me for inclusion. Open a GitHub ticke
 
 You _MUST_ provide attribution for where you got the content from. And, even for CC/OGL content, I'd greatly prefer it if you actually got explicit permission from the creator/publisher. 
 
-### How should I coordinate work so I'm not creating something someone else is already working on?
-
-No one's jumped in yet... But a good places to start would be
-* Create a ticket here on Github for the new content
-* Discuss it in the [Adventuresmith G+ Community](https://plus.google.com/communities/101389134352217517231) 
 
 
 ***

@@ -47,8 +47,7 @@ _In the future, I plan to make it easier for the app to directly run generator f
 
 At the moment, you'll need to submit it to me for inclusion. Open a GitHub ticket or otherwise contact me via GitHub or G+
 
-You _MUST_ provide attribution for where you got the content from. And, even for CC/OGL content, I'd greatly prefer it if you actually got explicit permission from the creator/publisher. 
-
+You _MUST_ provide attribution for where you got the content from. And, the licensing terms _must_ allow reuse within the app. Bonus points if you get the go-ahead from the content creator themselves.
 
 
 ***

@@ -9,7 +9,11 @@ See the sidebar for links to detailed topics
 
 ## How do I run Adventuresmith without an Android device?
 
-### Running Adventuresmith in Chrome
+### Desktop using Bluestacks
+
+You can run the app in the Bluestacks app player http://www.bluestacks.com/
+
+### Running Adventuresmith as Chrome app
 
 Here are instructions on how to install ARC Welder -- a Chrome browser app through which you can run Android apps within Chrome. http://www.howtogeek.com/214734/how-to-use-googles-arc-welder-to-run-android-apps-in-chrome/
 
@@ -19,10 +23,6 @@ Download the Adventuresmith .apk to your desktop, run ARC Welder, point it at th
 
 Some of the imagery looks pixelated, the app is a little sluggish but functional.﻿
 
-### Bluestacks
-
-You may be able to run the app in the Bluestacks app player http://www.bluestacks.com/
-But, I've never tried it myself.
 
 ### CLI
 

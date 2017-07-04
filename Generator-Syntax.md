@@ -291,7 +291,7 @@ As discussed in the recursion section above, the generator run the template some
 
 ##### Example 1: titlecase
 
-In the Holmesian Random Names generator, the file looks like:
+In the Holmesian Random Names generator, 
 ```
 ---
 templates:
@@ -323,8 +323,21 @@ nested_tables:
     - Bar
 ```
 
+step-by-step, the template might be processed like:
+* `{{holmesian_names.template}}`
+* `%[[>titleCase: {{holmesian_names.pick_num_syllables}}]]% {{holmesian_names.pick_titles}}`
+* `%[[>titleCase: {{holmesian_names.syllables}}{{holmesian_names.syllables}}{{holmesian_names.syllables}}]]% {{holmesian_names.titles}}`
+* `%[[>titleCase: BerdVaKa]]% the Daring`
+* `{{>titleCase: BerdVaKa}} the Daring`
+* `Berdvaka the Daring`
+
+by using the `%[[ ]]%` syntax, we can create a portion of the template that's processed last, after all other processing has been done.  
+
+
 ##### Example 2: Input configuration
+
 In the Sharp Swords & Sinister Spells 'Spell Mishap' generator, the template looks like:
+
 ```
 ---
 templates:
@@ -378,6 +391,101 @@ Step-by-step, the template processing looks like:
 * processing pass #2: all curly-braces gone, replace square braces: `{{>pick: 1d10 spell_mishap}}`
 * processing pass #3: pick from `spell_mishap` table with 1d10 (rolls 9): `<strong>Power leak.</strong> The magic works if you pay the HP cost again.`
 * processing pass #4: no curly-braces, or %[[, return result. 
+
+##### Example 3: ensure processing order, saving state
+
+Here's a more complicated example... The %[[ syntax is used when reading a state variable that's used to select one of the 'nested_tables' entries.
+```
+templates:
+- "{{pick_role}}"
+
+definitions:
+  npc_template: |
+    <strong>%[[{{>get: role}}.name]]% - %[[{{>get: role}}.role]]%</strong>
+    <br/><br/>%[[{{>get: role}}.appearance]]%
+    <br/><br/><strong>Goal:</strong> %[[{{>get: role}}.goal]]%
+    <br/><br/><strong>Weapon:</strong> %[[{{>get: role}}.weapon]]%
+
+tables:
+  pick_role:
+  - |
+    {{>set: role enforcer}}
+    %[[npc_template]]%
+  - |
+    {{>set: role gearhead}}
+    %[[npc_template]]%
+  - |
+    {{>set: role stalkers}}
+    %[[npc_template]]%
+  - |
+    {{>set: role fixers}}
+    %[[npc_template]]%
+  - |
+    {{>set: role dog_handlers}}
+    %[[npc_template]]%
+  - |
+    {{>set: role chroniclers}}
+    %[[npc_template]]%
+  - |
+    {{>set: role bosses}}
+    %[[npc_template]]%
+  - |
+    {{>set: role slaves}}
+    %[[npc_template]]%
+
+nested_tables:
+  enforcer:
+    role:
+    - Enforcer
+    name:
+    - Hugust
+    - Ingrit
+    - Lenny
+    - Marl
+    - Nelma
+    - Rebeth
+    appearance:
+    - Hulking posture, ape-like arms, grunts
+    - Short and stocky, hoarse voice
+    - Wiry, skinny and muscular
+    - Fat and with a wheezing voice
+    - Grotesquely tall, abnormal face
+    - Weathered and scarred, hissing voice
+```
+
+* `"{{pick_role}}"`
+* `{{>set: role enforcer}} %[[npc_template]]%` -> this sets a variable in the template state: 'role' to the string 'enforcer'
+* `%[[npc_template]]%`
+* `{{npc_template}}`
+*  evaluated to:
+    ```
+    <strong>%[[{{>get: role}}.name]]% - %[[{{>get: role}}.role]]%</strong>
+    <br/><br/>%[[{{>get: role}}.appearance]]%
+    <br/><br/><strong>Goal:</strong> %[[{{>get: role}}.goal]]%
+    <br/><br/><strong>Weapon:</strong> %[[{{>get: role}}.weapon]]%
+    ```
+*  evaluated to: (the {{>get: role}} partial reads the 'role' state variable:
+    ```
+    <strong>%[[enforcer.name]]% - %[[enforcer.role]]%</strong>
+    <br/><br/>%[[enforcer.appearance]]%
+    <br/><br/><strong>Goal:</strong> %[[enforcer.goal]]%
+    <br/><br/><strong>Weapon:</strong> %[[enforcer.weapon]]%
+    ```
+* evaluated to:
+    ```
+    <strong>{{enforcer.name}} - {{enforcer.role}}</strong>
+    <br/><br/>{{enforcer.appearance}}
+    <br/><br/><strong>Goal:</strong> {{enforcer.goal}}
+    <br/><br/><strong>Weapon:</strong> {{enforcer.weapon}}
+    ```
+* evaluated to:
+    ```
+    <strong>Lenny - Enforcer</strong>
+    <br/><br/>Short and stocky, hoarse voice
+    <br/><br/><strong>Goal:</strong> Please the Boss
+    <br/><br/><strong>Weapon:</strong> Spiked bat
+    ```
+
 
 
 #### `{{>add: <variable> <val>}}`

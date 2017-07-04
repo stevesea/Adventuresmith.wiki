@@ -1,8 +1,8 @@
 # Overview
 
-Most generators in the app are completely driven by data files rather than code (the only exceptions: SWN Worlds and Factions, and Freebooters Characters).
+Most generators in the app are completely driven by data files rather than code.
 
-The generator files are YaML syntax, which should be easy for humans to edit with most text editors. Adventuresmith expects to read these files using UTF-8 charset
+The generator files are YaML syntax, which should be easy for humans to edit with most text editors. Adventuresmith reads these files using a UTF-8 charset.
 
 A couple nice YaML references (note: the first two include syntax related to other systems that aren't applicable): 
 * http://docs.ansible.com/ansible/YAMLSyntax.html
@@ -38,7 +38,7 @@ What does the above mean?
 * templates is a Rangemap (more on that later) containing one or more templates that'll be evaluated when the generator is run. In this example, we're as likely to select a male name as a female name.
 * tables is a Map of Rangemaps. In this example, we create two tables 'male_name' and 'female_name'. 
 
-When the generator is run, a single item from 'templates' is chosen. All entries in 'tables' are added to the generator context and the template is evaluated. Any keys in the mustache template will be looked up in the context. Evaluating a key that's a Rangemap results in a single item from the Rangemap being selected.
+When the generator is run, a single item from 'templates' is chosen. All entries in 'tables' are added to the generator context and the template is evaluated. Any keys in the mustache template will be looked up in the context. Evaluating a key which is a Rangemap results in a single item from the Rangemap being selected.
 
 I save the above to a file 'overly_simple_example.yml'. I run the generator ten times by adding `-i 10` to the adventuresmith-cli commandline: 
 
@@ -110,7 +110,7 @@ YaML makes it easy to create multi-line strings, here's how that looks as a valu
 
 ### `templates` (required)
 
-Templates is a Rangemap, and is the only required element of a generator .yml file. In the above example, if I wanted female names to happen more frequently, I could do something like:
+Templates is a Rangemap, and is the only required element of an Adventuresmith generator file. In the above example, if I wanted female names to happen more frequently, I could do something like:
 ```
 templates:
 - "1, {{male_name}}"
@@ -133,7 +133,7 @@ tables:
 
 ### `nested_tables`
 
-`nested_tables` is a Map of Map of Rangemaps. It's mostly handy for organization of tables, and providing a namespace for avoiding naming collisions when importing other generator files. nested_tables rangemaps can be referenced with syntax like `{{key.subkey}}`
+`nested_tables` is a Map of Map of Rangemaps. It's mostly handy for organization of tables, and providing a namespace for avoiding naming collisions when importing other generator files. nested_tables Rangemaps can be referenced with syntax like `{{key.subkey}}`
 
 Here's the overly-simple-example re-written to use a nested table:
 
@@ -241,7 +241,7 @@ For example, if fr_FR is the desired locale (French/France) and the default Loca
 
 ## Adventuresmith/Mustache Partials Reference
 
-There are some non-standard Mustache syntax and behavior, but it felt cleaner and easier to read than other alternatives I explored. One oddity you'll run into right away is how I use Mustache partials for custom functions (e.g. `{{>roll: 3d6+2}}` or `{{>pickN: 3 forms}}`)
+Adventuresmith generators use some non-standard Mustache syntax and behavior, but it felt cleaner and easier to read than other alternatives I explored. One oddity you'll run into right away is how I use Mustache partials for custom functions (e.g. `{{>roll: 3d6+2}}` or `{{>pickN: 3 forms}}`)
 
 ### `{{>roll: <dicestr>}}` and `{{>rollN: <n> <dicestr> <delim>}}`
 
@@ -280,16 +280,110 @@ result is picking <dice> # of unique items from key, and separating them with th
               picks 2-4 weapons, outputs each comma-separated
 
      {{>pickN: 1d2+2 weapon ;&nbsp;}}
-              same as above, but separated with semi-colon
+              same as above, but separated with semi-colon (followed by a non-breaking space)
 ```
 
 ### Advanced
 
-docs TBD
+#### `%[[<key>]]%` syntax
+Sometimes you need want to process a template _after_ getting the processed results of a different template.
+As discussed in the recursion section above, the generator run the template some # of times (or until all '{{' are gone). There's actually another processing step -- replacing any '%[[' with '{{' and ']]%' with '}}', then re-running the template processor.
+
+##### Example 1: titlecase
+
+In the Holmesian Random Names generator, the file looks like:
+```
+---
+templates:
+- "{{holmesian_names.template}}"
+
+nested_tables:
+  holmesian_names:
+    template:
+    - "1..5, %[[>titleCase: {{holmesian_names.pick_num_syllables}}]]% {{holmesian_names.pick_titles}}"
+    - "6..8, %[[>titleCase: {{holmesian_names.pick_num_syllables}}]]% %[[>titleCase: {{holmesian_names.pick_num_syllables}}]]% {{holmesian_names.pick_titles}}"
+    pick_num_syllables:
+    - 1-10, {{holmesian_names.syllables}}
+    - 11-70, {{holmesian_names.syllables}}{{holmesian_names.syllables}}
+    - 71-90, {{holmesian_names.syllables}}{{holmesian_names.syllables}}{{holmesian_names.syllables}}
+    - 91-100, {{holmesian_names.syllables}}{{holmesian_names.syllables}}{{holmesian_names.syllables}}{{holmesian_names.syllables}}
+    pick_titles:
+    - 1..2,
+    - "{{holmesian_names.titles}}"
+    syllables:
+    - A
+    - Ael
+    - Af
+    - Ak
+    - Al
+    - Am
+    - An
+    - Ar
+    - Baf
+    - Bar
+```
+
+##### Example 2: Input configuration
+In the Sharp Swords & Sinister Spells 'Spell Mishap' generator, the template looks like:
+```
+---
+templates:
+- |
+  %[[>pick: {{input.chaosRisk}} spell_mishap]]%
+  <br/>
+  <br/><small><em>[chaos dR: {{input.chaosRisk}}]</em></small>
+
+tables:
+  spell_mishap:
+  - 1, <strong>Step down dR</strong><br/><br/><strong>Power surge.</strong> No magic happens, but you regain the HP lost from the spell.
+  - 2, <strong>Step down dR</strong><br/><br/><strong>Mistake.</strong> The effect is reversed or dramatically altered.
+  - 3, <strong>Step down dR</strong><br/><br/><strong>Mutation.</strong> Your magic works, but leaves you with a scar, deformity, or oddity.
+  - 4, <strong>Erasure.</strong> The magic works but you forget the spell until you have a full night's sleep.
+  - 5, <strong>Drain.</strong> Lose points in a random stat equal to the initial HP cost. Recover 1 point per day.
+  - 6, <strong>Pyrotechnics.</strong> Loud, flashy and mostly harmless. Unless something catches fire...
+  - 7, <strong>Weak spell.</strong> Effects, area, number of targets, etc. are halved.
+  - 8, <strong>Lack of control.</strong> Your magic has a negative and annoying side effect.
+  - 9, <strong>Power leak.</strong> The magic works if you pay the HP cost again.
+  - 10, <strong>Delayed action.</strong> The magic takes effect... d4 turns from now.
+  - 11, <strong>Bad aim.</strong> The spell affects another target of your choice.
+  - 12, <strong>BÄM!</strong> The effects, number of targets, or size of the spell are doubled.
+```
+
+```input.chaosRisk``` is an input variable from the metadata file: 
+
+```
+---
+name: Spell Mishap
+input:
+  displayTemplate: "Chaos dR: {{chaosRisk}}"
+  params:
+  - name: chaosRisk
+    uiName: Chaos Risk Die
+    helpText: The Chaos Risk Die represents magic’s stability in the area
+    defaultValue: 1d12
+    values:
+    - 1d12
+    - 1d10
+    - 1d8
+    - 1d6
+    - 1d4
+```
+
+But, to get the variable's value we need to evaluate it with `{{input.chaosRisk}}`. But, plain Mustache template processing doesn't let us put it in a template like: `{{>pick: {{input.chaosRisk}} spell_mishap}}`
+
+Step-by-step, the template processing looks like:
+* user-selected chaosRisk: 1d10
+* pick a template: `%[[>pick: {{input.chaosRisk}} spell_mishap]]%`
+* processing pass #1: `%[[>pick: 1d10 spell_mishap]]%`
+* processing pass #2: all curly-braces gone, replace square braces: `{{>pick: 1d10 spell_mishap}}`
+* processing pass #3: pick from `spell_mishap` table with 1d10 (rolls 9): `<strong>Power leak.</strong> The magic works if you pay the HP cost again.`
+* processing pass #4: no curly-braces, or %[[, return result. 
+
+
 #### `{{>add: <variable> <val>}}`
 #### `{{>set: <variable> <val>}}`
 #### `{{>accum: <list-variable> <val>}}`
 #### `{{>remove: <list-variable> <val>}}`
 #### `{{>get: <variable> [<delim>]}}`
-#### `%[[<key>]]%` syntax
+
 

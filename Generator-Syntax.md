@@ -287,7 +287,7 @@ result is picking <dice> # of unique items from key, and separating them with th
 
 #### `%[[<key>]]%` syntax
 Sometimes you need want to process a template _after_ getting the processed results of a different template.
-As discussed in the recursion section above, the generator runs the template some # of times (or until all '{{' are gone). There's actually another processing step -- replacing any '%[[' with '{{' and ']]%' with '}}', then re-running the template processor.
+As discussed in the recursion section above, the generator runs the template some # of times (or until all '{{' are gone). There's actually another processing step -- replacing any '%[[]]%' pairs with '{{}}', then re-running the template processor.
 
 ##### Example 1: titlecase
 
